@@ -1,5 +1,10 @@
 // Cabeceras de seguridad para todas las respuestas.
 export default defineEventHandler((event) => {
+  // Solo los métodos que la app usa. TRACE/TRACK/CONNECT sirven para ataques y no hacen falta.
+  if (!['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'].includes(event.method)) {
+    throw createError({ statusCode: 405, statusMessage: 'Method Not Allowed' })
+  }
+
   setResponseHeaders(event, {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'SAMEORIGIN',

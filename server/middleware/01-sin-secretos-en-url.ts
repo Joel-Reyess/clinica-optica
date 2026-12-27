@@ -6,7 +6,9 @@ const SECRETOS = new Set(['password', 'clave', 'contrasena', 'contraseña', 'pas
 
 export default defineEventHandler((event) => {
   if (!['GET', 'HEAD'].includes(event.method)) return
-  const [ruta, consulta] = event.path.split('?') as [string, string | undefined]
+  const [rutaCruda, consulta] = event.path.split('?') as [string, string | undefined]
+  // Una ruta que empiece con "//" se interpreta como OTRO sitio (//evil.com): se deja una sola barra.
+  const ruta = '/' + rutaCruda.replace(/^[/\\]+/, '')
   if (!consulta || ruta.startsWith('/_nuxt/')) return
 
   const params = new URLSearchParams(consulta)

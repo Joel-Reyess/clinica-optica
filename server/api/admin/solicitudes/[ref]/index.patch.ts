@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
   if (!campos.length) return { ok: true }
 
   // Los nombres de columna salen de la lista cerrada del esquema, no del usuario.
-  const set = campos.map(c => `${c} = @${c}`).join(', ')
+  const set = campos.filter(c => /^[a-z_]+$/.test(c)).map(c => `${c} = @${c}`).join(', ')
   const res = useDb()
     .prepare(`UPDATE solicitudes SET ${set}, actualizada_en = datetime('now') WHERE ref = @ref`)
     .run({ ...cambios, ref })

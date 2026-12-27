@@ -97,5 +97,12 @@ export default defineNuxtConfig({
   // La página usa solo tipografías del sistema (Arial, Georgia): no se descarga nada de terceros.
   fonts: {
     families: ['Arial', 'Helvetica Neue', 'Georgia', 'Times New Roman'].map(name => ({ name, provider: 'none' as const }))
+  },
+
+  // Los íconos salen del paquete instalado: el servidor no consulta la API de iconify (evita
+  // peticiones salientes disparadas desde /api/_nuxt_icon por cualquier visitante).
+  icon: {
+    fallbackToApi: false,
+    serverBundle: 'local'
   }
 })
