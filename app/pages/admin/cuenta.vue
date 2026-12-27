@@ -37,6 +37,7 @@ async function cambiar() {
     </p>
 
     <form
+      method="post"
       class="clave"
       autocomplete="off"
       @submit.prevent="cambiar"

@@ -330,6 +330,7 @@ function editAppointment() {
         <form
           v-if="!showPreview"
           key="form"
+          method="post"
           class="appointment-form"
           novalidate
           @submit.prevent="sendAppointment"

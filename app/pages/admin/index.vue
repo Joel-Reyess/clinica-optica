@@ -187,6 +187,7 @@ onMounted(async () => {
     </div>
 
     <form
+      method="post"
       class="filtros"
       @submit.prevent="filtrar"
     >
@@ -324,7 +325,10 @@ onMounted(async () => {
           >Ver receta adjunta</a>
         </p>
 
-        <form @submit.prevent="guardar">
+        <form
+          method="post"
+          @submit.prevent="guardar"
+        >
           <label>Estado
             <select v-model="edicion.estado">
               <option

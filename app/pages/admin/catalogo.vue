@@ -165,6 +165,7 @@ onMounted(cargar)
 
       <form
         v-if="editando !== null"
+        method="post"
         class="form"
         @submit.prevent="guardar"
       >

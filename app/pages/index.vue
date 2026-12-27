@@ -478,6 +478,7 @@ const frameCards = [
       @click.self="recipeDialog?.close()"
     >
       <form
+        method="post"
         class="recipe-dialog-form"
         @submit.prevent="continueQuoteRequest"
       >
@@ -578,6 +579,7 @@ const frameCards = [
     >
       <form
         ref="patientRequestForm"
+        method="post"
         class="recipe-dialog-form"
         @input="patientRequestUrl = ''"
         @submit.prevent="preparePatientRequest"

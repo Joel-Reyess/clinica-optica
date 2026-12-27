@@ -64,6 +64,7 @@ onMounted(cargar)
     </p>
 
     <form
+      method="post"
       class="nueva"
       @submit.prevent="agregar"
     >

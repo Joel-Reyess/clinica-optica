@@ -32,6 +32,7 @@ async function guardar(t: Texto) {
     <form
       v-for="t in textos"
       :key="t.clave"
+      method="post"
       class="caja"
       @submit.prevent="guardar(t)"
     >

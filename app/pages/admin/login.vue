@@ -133,6 +133,7 @@ async function submitLogin() {
         </div>
 
         <form
+          method="post"
           class="login-form"
           @submit.prevent="submitLogin"
         >

@@ -107,3 +107,5 @@ Membresía/Club, seguimiento de pedidos, agenda real con disponibilidad y asiste
 **IP real detrás de un proxy.** `X-Forwarded-For` lo puede escribir cualquiera. La app usa la IP que agregó tu proxy (la N-ésima desde el final) según `NUXT_PROXY_HOPS`: `1` con Traefik/Dokploy (ya viene así en el `Dockerfile`), `0` si se accede directo. **No publiques el puerto del contenedor**; solo debe entrar por el dominio con HTTPS.
 
 **Pendiente (decisiones del cliente):** aviso de privacidad definitivo, cuánto tiempo se conservan solicitudes y recetas, respaldos fuera del servidor, y cifrado del disco del VPS.
+
+**Datos en la URL.** Todos los formularios llevan `method="post"`: si se envían antes de que cargue JavaScript, los datos no aparecen en la dirección. Además `server/middleware/01-sin-secretos-en-url.ts` redirige cualquier GET que traiga `password`, `clave`, `token`… en la URL a la misma página sin esos datos.

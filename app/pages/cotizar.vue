@@ -216,6 +216,7 @@ async function sendQuoteRequest() {
 
     <div class="quote-layout">
       <form
+        method="post"
         class="quote-form"
         novalidate
         @submit.prevent="sendQuoteRequest"

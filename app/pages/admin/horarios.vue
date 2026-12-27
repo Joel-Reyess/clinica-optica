@@ -78,7 +78,10 @@ onMounted(cargar)
       una hora deja de mostrarse cuando se llena el cupo (y vuelve si la solicitud se marca como cerrada).
     </p>
 
-    <form @submit.prevent="guardar">
+    <form
+      method="post"
+      @submit.prevent="guardar"
+    >
       <table class="semana">
         <thead>
           <tr>
@@ -199,6 +202,7 @@ onMounted(cargar)
       Vacaciones, días festivos o cualquier fecha en que no se atiende.
     </p>
     <form
+      method="post"
       class="cierre"
       @submit.prevent="cerrarDia"
     >

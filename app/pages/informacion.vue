@@ -75,6 +75,7 @@ async function onSubmit() {
       aria-labelledby="information-form-title"
     >
       <form
+        method="post"
         class="request-form"
         novalidate
         @submit.prevent="onSubmit"

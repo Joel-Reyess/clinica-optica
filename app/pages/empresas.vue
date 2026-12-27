@@ -593,6 +593,7 @@ const benefits = [
 
         <form
           v-if="!sent"
+          method="post"
           class="business-form"
           novalidate
           @submit.prevent="sendCampaignRequest"

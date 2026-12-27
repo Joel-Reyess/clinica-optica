@@ -365,6 +365,7 @@ function sendMessage() {
 
       <form
         id="contact-form"
+        method="post"
         class="contact-form"
         @submit.prevent="sendMessage"
       >
