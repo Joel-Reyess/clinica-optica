@@ -11,20 +11,20 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.123",
-    "@iconify-json/simple-icons": "^1.2.93",
-    "@nuxt/ui": "^4.10.0",
-    "nodemailer": "^10.3.1",
-    "nuxt": "^4.5.2",
-    "tailwindcss": "^4.3.3",
+    "@iconify-json/lucide": "^1.2.169",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@nuxt/ui": "^4.13.3",
+    "nodemailer": "^10.6.11",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
     "@types/nodemailer": "^8.0.2",
-    "eslint": "^10.8.1",
+    "eslint": "^10.17.0",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.10"
+    "vue-tsc": "^3.4.4"
   },
   "packageManager": "pnpm@11.22.0"
 }

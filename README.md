@@ -86,3 +86,24 @@ Membresía/Club, seguimiento de pedidos, agenda real con disponibilidad y asiste
 
 - Las marcas se administran en **Marcas** y se eligen con un select al crear productos (evita duplicados mal escritos).
 - Todo texto que entra se limpia (sin etiquetas, `<>` ni caracteres de control; nombres solo con letras) tanto en el formulario como en el servidor. El panel identifica solicitudes por una referencia aleatoria, nunca por su número interno.
+
+## Auditoría de seguridad (OWASP Top 10)
+
+Última revisión: ver el historial de git (rama `seguridad-owasp`). Qué se revisó y qué hace la app:
+
+| Riesgo | Estado |
+|---|---|
+| A01 Control de acceso | Todo `/api/admin/**` pasa por `server/middleware/10-admin.ts` (sesión obligatoria). Se probaron variantes de ruta (`//`, mayúsculas, `%2F`, `..`, `;`): todas 401/404. Referencias aleatorias en lugar de ids. Archivos privados fuera de `public/`. |
+| A02 Criptografía | Contraseñas con scrypt (N=2^15, r=8, p=3), parámetros guardados con el hash y renovación automática al iniciar sesión. Token de sesión aleatorio de 256 bits; en la base solo su hash. |
+| A03 Inyección | Consultas SQL siempre con parámetros. Entradas validadas con zod y limpiadas (sin etiquetas ni caracteres de control). Sin `v-html`. |
+| A04 Diseño inseguro | Límite de peticiones por IP, honeypot, receta solo 30 min y una vez por cotización, horarios revalidados en el servidor. Limpieza automática de eventos, intentos de login y sesiones viejas. |
+| A05 Configuración | CSP sin terceros (solo tipografías del sistema), cabeceras de seguridad, sin `x-powered-by`, límites de tamaño antes de leer el cuerpo (411 si es "por partes"), contenedor sin root. |
+| A06 Componentes vulnerables | `pnpm audit --prod` sin críticas ni altas. Las versiones mínimas corregidas de dependencias indirectas están en `overrides` de `pnpm-workspace.yaml`. Correr `pnpm audit --prod` antes de cada despliegue. |
+| A07 Autenticación | Bloqueo por usuario+IP (5), por IP (15) y global por usuario (60) en 15 min; el administrador real no queda fuera por intentos ajenos. Cambio de contraseña en el panel (cierra las demás sesiones). Cookie `httpOnly`, `sameSite=lax`, `secure` con HTTPS. |
+| A08 Integridad | Lockfile con versiones exactas, build reproducible con `--frozen-lockfile`. |
+| A09 Registro y monitoreo | Tabla `auditoria` (quién hizo qué en el panel, sin guardar contenido) y avisos `[seguridad]` en los logs de login fallido, bloqueos y orígenes rechazados. |
+| A10 SSRF | La app no hace peticiones a URLs que escriba el usuario. |
+
+**IP real detrás de un proxy.** `X-Forwarded-For` lo puede escribir cualquiera. La app usa la IP que agregó tu proxy (la N-ésima desde el final) según `NUXT_PROXY_HOPS`: `1` con Traefik/Dokploy (ya viene así en el `Dockerfile`), `0` si se accede directo. **No publiques el puerto del contenedor**; solo debe entrar por el dominio con HTTPS.
+
+**Pendiente (decisiones del cliente):** aviso de privacidad definitivo, cuánto tiempo se conservan solicitudes y recetas, respaldos fuera del servidor, y cifrado del disco del VPS.

@@ -8,7 +8,8 @@ const enlaces = [
   { to: '/admin/convenios', label: 'Convenios', icon: 'i-lucide-handshake' },
   { to: '/admin/catalogo', label: 'Catálogo', icon: 'i-lucide-glasses' },
   { to: '/admin/marcas', label: 'Marcas', icon: 'i-lucide-tag' },
-  { to: '/admin/textos', label: 'Textos y horarios', icon: 'i-lucide-type' }
+  { to: '/admin/textos', label: 'Textos y horarios', icon: 'i-lucide-type' },
+  { to: '/admin/cuenta', label: 'Mi cuenta', icon: 'i-lucide-user-round' }
 ]
 
 async function salir() {

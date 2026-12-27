@@ -11,7 +11,7 @@ const POR_PAGINA = 25
 
 // GET /api/admin/solicitudes?tipo=&estado=&q=&pagina=
 export default defineEventHandler((event) => {
-  const { tipo, estado, q, pagina } = consulta.parse(getQuery(event))
+  const { tipo, estado, q, pagina } = validarCuerpo(getQuery(event), consulta)
   const donde: string[] = []
   const params: Record<string, string> = {}
   if (tipo) {

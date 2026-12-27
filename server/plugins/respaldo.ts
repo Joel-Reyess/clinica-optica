@@ -8,6 +8,16 @@ import { join, resolve } from 'node:path'
 const CADA_MS = 24 * 60 * 60 * 1000
 const CONSERVAR = 14
 
+// Mantenimiento: lo que ya no sirve se borra para que la base no crezca sin fin.
+// (Las solicitudes y recetas NO se borran solas: cuánto tiempo guardarlas lo decide la clínica.)
+function limpiar() {
+  const db = useDb()
+  db.prepare('DELETE FROM sesiones WHERE expira_en < datetime(\'now\')').run()
+  db.prepare('DELETE FROM login_intentos WHERE creado_en < datetime(\'now\', \'-30 days\')').run()
+  db.prepare('DELETE FROM eventos WHERE creado_en < datetime(\'now\', \'-180 days\')').run()
+  db.prepare('DELETE FROM auditoria WHERE creado_en < datetime(\'now\', \'-365 days\')').run()
+}
+
 async function respaldar() {
   const { dbPath } = useRuntimeConfig()
   const carpeta = resolve(dbPath, '..', 'respaldos')
@@ -22,6 +32,7 @@ async function respaldar() {
     const viejos = readdirSync(carpeta).filter(f => /^clinica-.*\.db$/.test(f)).sort().slice(0, -CONSERVAR)
     viejos.forEach(f => unlinkSync(join(carpeta, f)))
     console.info(`[respaldo] listo: clinica-${sello}.db`)
+    limpiar()
   } catch (e) {
     console.error('[respaldo] falló:', e instanceof Error ? e.message : e)
   }

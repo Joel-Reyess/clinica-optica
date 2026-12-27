@@ -33,6 +33,8 @@ export default defineNuxtConfig({
     smtpPass: '',
     correoDe: '',
     correoAvisos: '',
+    // Cuántos proxies de confianza hay delante (Traefik/Dokploy = 1). Con 0 se usa la IP de la conexión.
+    proxyHops: '0',
     public: {
       siteUrl: 'http://localhost:3000',
       whatsappNumber: '529211371704'
@@ -90,5 +92,10 @@ export default defineNuxtConfig({
         braceStyle: '1tbs'
       }
     }
+  },
+
+  // La página usa solo tipografías del sistema (Arial, Georgia): no se descarga nada de terceros.
+  fonts: {
+    families: ['Arial', 'Helvetica Neue', 'Georgia', 'Times New Roman'].map(name => ({ name, provider: 'none' as const }))
   }
 })

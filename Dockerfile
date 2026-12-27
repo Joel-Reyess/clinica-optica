@@ -11,7 +11,8 @@ RUN pnpm build
 FROM node:22-slim
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 \
-    NUXT_DB_PATH=/data/clinica.db NUXT_UPLOADS_DIR=/data/uploads
+    NUXT_DB_PATH=/data/clinica.db NUXT_UPLOADS_DIR=/data/uploads \
+    NUXT_PROXY_HOPS=1
 COPY --from=build /app/.output ./.output
 RUN mkdir -p /data && chown -R node:node /data /app
 USER node

@@ -165,6 +165,19 @@ const MIGRACIONES: string[] = [
     ('cupo', '1'),
     ('anticipacion_horas', '4'),
     ('dias_adelante', '45');
+  `,
+  // 9: bitácora de acciones del panel (quién cambió qué y desde dónde; sin guardar el contenido)
+  `
+  CREATE TABLE auditoria (
+    id INTEGER PRIMARY KEY,
+    usuario TEXT NOT NULL,
+    metodo TEXT NOT NULL,
+    ruta TEXT NOT NULL,
+    estado INTEGER NOT NULL,
+    ip TEXT,
+    creado_en TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX idx_auditoria_fecha ON auditoria (creado_en);
   `
 ]
 
