@@ -62,7 +62,7 @@ export function leerAjustes(): AjustesAgenda {
 }
 
 // Horas que existen ese día según el horario (sin descontar citas ya pedidas)
-function horasTeoricas(fecha: string, semana: DiaSemana[], ajustes: AjustesAgenda, cerrados: Set<string>): string[] {
+export function horasTeoricas(fecha: string, semana: DiaSemana[], ajustes: AjustesAgenda, cerrados: Set<string>): string[] {
   const cfg = semana.find(d => d.dia === diaDeSemana(fecha))
   if (!cfg || !cfg.activo || cerrados.has(fecha)) return []
   const ini = aMinutos(cfg.apertura)
@@ -78,7 +78,7 @@ function horasTeoricas(fecha: string, semana: DiaSemana[], ajustes: AjustesAgend
   return horas
 }
 
-function cargarContexto(desde: string, hasta: string) {
+export function cargarContexto(desde: string, hasta: string) {
   const db = useDb()
   const cerrados = new Set((db.prepare('SELECT fecha FROM dias_cerrados WHERE fecha BETWEEN ? AND ?').all(desde, hasta) as unknown as Array<{ fecha: string }>).map(f => f.fecha))
   // Una cita "ocupa" su horario mientras no esté cerrada (cerrarla lo libera)
@@ -91,7 +91,7 @@ function cargarContexto(desde: string, hasta: string) {
   return { cerrados, ocupadas: new Map(ocupadas.map(o => [`${o.f} ${o.h}`, o.n])) }
 }
 
-function horasLibres(fecha: string, semana: DiaSemana[], ajustes: AjustesAgenda, ctx: ReturnType<typeof cargarContexto>, ahora: ReturnType<typeof ahoraClinica>) {
+export function horasLibres(fecha: string, semana: DiaSemana[], ajustes: AjustesAgenda, ctx: ReturnType<typeof cargarContexto>, ahora: ReturnType<typeof ahoraClinica>) {
   const limite = ahora.minutos + ajustes.anticipacionHoras * 60
   return horasTeoricas(fecha, semana, ajustes, ctx.cerrados).filter((h) => {
     if (fecha < ahora.fecha) return false

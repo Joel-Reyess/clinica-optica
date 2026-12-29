@@ -34,6 +34,8 @@ export default defineEventHandler((event) => {
       'object-src \'none\'',
       'base-uri \'self\'',
       'form-action \'self\'',
+      // Único contenido externo permitido: el mapa de Google de la página de contacto.
+      'frame-src \'self\' https://maps.google.com https://www.google.com',
       'frame-ancestors \'self\''
     ].join('; '))
   }

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { aceptaPrivacidad, correoOpcional, linea, nombre, telefono, textoOpcional, trampa } from './comun'
 
-export const SERVICIOS_EMPRESA = [
+const SERVICIOS_EMPRESA = [
   'evaluacion-visual',
   'lentes-oftalmicos',
   'lentes-seguridad-graduados'

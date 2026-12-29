@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { aceptaPrivacidad, correoOpcional, lineaOpcional, nombre, nombrePersona, telefono, trampa } from './comun'
 
-export const SERVICIOS_CITA = [
+const SERVICIOS_CITA = [
   'examen-vista',
   'valoracion-visual',
   'asesoria-lentes',
@@ -9,7 +9,7 @@ export const SERVICIOS_CITA = [
   'otro'
 ] as const
 
-export const TIPOS_PACIENTE = ['nuevo', 'existente'] as const
+const TIPOS_PACIENTE = ['nuevo', 'existente'] as const
 
 // Hoy en la zona horaria de la clínica (el servidor puede estar en otra zona).
 export function hoyMexico(ahora = new Date()) {

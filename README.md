@@ -75,6 +75,8 @@ Detrás de Traefik/Nginx se usa `X-Forwarded-For` para la IP real (límites y bl
 Membresía/Club, seguimiento de pedidos, agenda real con disponibilidad y asistente.
 
 
+Para entender cómo está organizado el código (capas, carpetas, cómo agregar endpoints o migraciones), lee [ARCHITECTURE.md](ARCHITECTURE.md). Pruebas: `pnpm test`; todo junto en CI: plantilla en `docs/ci.yml` (cópiala a `.github/workflows/ci.yml` para activarla).
+
 ## Horarios de citas
 
 - En el panel (**Horarios de citas**) se define, por día de la semana, si se atiende, hora de apertura/cierre y una pausa opcional; además duración de cada cita, citas por horario, anticipación mínima y cuántos días hacia adelante se puede reservar. También se pueden cerrar días concretos (festivos, vacaciones).

@@ -1,10 +1,10 @@
 import { z } from 'zod'
 import { aceptaPrivacidad, correoOpcional, lineaOpcional, nombre, telefono, textoOpcional, trampa } from './comun'
 
-export const OPCIONES_ARMAZON = ['armazon-con-micas', 'solo-micas'] as const
-export const SITUACIONES_VISUALES = ['tengo-receta', 'necesito-evaluacion', 'ya-me-atendieron'] as const
-export const TIPOS_LENTE = ['monofocal', 'bifocal', 'progresivo', 'asesoria'] as const
-export const TRATAMIENTOS = ['antirreflejante', 'filtro-azul', 'fotocromatico', 'polarizado', 'asesoria'] as const
+const OPCIONES_ARMAZON = ['armazon-con-micas', 'solo-micas'] as const
+const SITUACIONES_VISUALES = ['tengo-receta', 'necesito-evaluacion', 'ya-me-atendieron'] as const
+const TIPOS_LENTE = ['monofocal', 'bifocal', 'progresivo', 'asesoria'] as const
+const TRATAMIENTOS = ['antirreflejante', 'filtro-azul', 'fotocromatico', 'polarizado', 'asesoria'] as const
 
 export const cotizacionSchema = z.object({
   nombre,

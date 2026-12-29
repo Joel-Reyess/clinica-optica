@@ -3,7 +3,7 @@ import { aceptaPrivacidad, correoOpcional, nombre, telefono, texto, trampa } fro
 
 // Este esquema lo usan DOS lados: el formulario y el servidor (que es quien decide).
 
-export const TEMAS_INFORMACION = ['precios', 'servicios', 'convenios', 'pagos', 'otra'] as const
+const TEMAS_INFORMACION = ['precios', 'servicios', 'convenios', 'pagos', 'otra'] as const
 
 export const informacionSchema = z.object({
   nombre,

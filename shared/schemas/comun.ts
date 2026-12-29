@@ -25,7 +25,7 @@ export function sinMarcado(valor: string): string {
 }
 
 /** Igual que sinMarcado pero en una sola línea (nombres, correos, asuntos). */
-export const unaLinea = (valor: string) => sinMarcado(valor).replace(/[\r\n]+/g, ' ')
+const unaLinea = (valor: string) => sinMarcado(valor).replace(/[\r\n]+/g, ' ')
 
 const NOMBRE_VALIDO = /^[\p{L}\p{M}][\p{L}\p{M}\s.'’-]*$/u
 
